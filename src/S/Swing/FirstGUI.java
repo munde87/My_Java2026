@@ -14,10 +14,12 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.Locale;
 import javax.swing.*;
 
-public class FirstGUI {
+public class FirstGUI extends WindowAdapter {
     JFrame frm;
     JLabel lblh, lbl;
     JTextField txt;
@@ -77,10 +79,26 @@ public class FirstGUI {
     frm.setVisible(true);
     
     
-    frm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    
+    frm.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+    frm.addWindowListener(this);
     
 }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        int i = JOptionPane.showConfirmDialog(frm, "DO you want to exit(Yes/No)?");
+        if(i == JOptionPane.YES_OPTION){
+            frm.dispose();
+        }
+        else if(i == JOptionPane.NO_OPTION){
+            
+        }
+        else{
+            
+        }
+    }
+    
+    
     
     public static void main(String[] args){
         new FirstGUI();
